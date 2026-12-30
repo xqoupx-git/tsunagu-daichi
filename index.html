@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>つなぐ大地</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="掘って、建てて、釣って、ネットワークを学ぶゲーム。">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=1798610938-3e7b">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="touch"></div>
+
+<div id="hud" hidden>
+  <div id="cross"></div>
+  <div id="topL"><div id="hp"></div><div id="quest"><span>目標</span><b></b></div><button id="lands"></button><button id="bTest" aria-label="テストの窓を開く">テスト</button></div>
+  <button id="compass"><svg viewBox="0 0 24 24"><path d="M12 2l6 19-6-4-6 4z"/></svg><span></span></button>
+  <div id="boss" hidden></div>
+  <button id="gate" hidden><svg viewBox="0 0 24 24"><path d="M12 2l6 19-6-4-6 4z"/></svg><span></span></button>
+  <button id="sense" hidden><svg viewBox="0 0 24 24"><path d="M12 2l6 19-6-4-6 4z"/></svg><span></span></button>
+  <div id="topR">
+    <button id="bFoe" aria-label="敵が出る" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 20V11a7 7 0 0114 0v9l-3.500-2.500L12 20l-3.500-2.500zM9.500 11v1.500M14.500 11v1.500"/><path class="no" d="M3 3l18 18"/></svg><i>敵オン</i></button>
+    <button id="bView" aria-label="後ろから見る" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-3a5 5 0 015-5h4a5 5 0 015 5v3"/></svg><i>見え方</i></button>
+    <button id="bWide" aria-label="横向きの全画面にする"><svg viewBox="0 0 24 24"></svg><i>全画面</i></button>
+    <button id="bMap" aria-label="地図"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><i>地図</i></button>
+    <button id="bMenu" aria-label="メニュー"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i>メニュー</i></button>
+  </div>
+  <div id="got"></div>
+  <div id="toast" role="status"></div>
+  <div id="stick"><i></i></div>
+  <div id="pad">
+    <button id="bPlace"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><i>置く</i></button>
+    <button id="bJump"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></svg><i>ジャンプ</i></button>
+    <button id="bDown" hidden><svg viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg><i>おりる</i></button>
+    <button id="bBow" hidden><svg viewBox="0 0 24 24"><path d="M7 3c9 2 12 7 12 9s-3 7-12 9M7 3v18M2 12h17M16 9l3 3-3 3"/></svg><i>弓</i></button>
+    <button id="bRide" hidden><svg viewBox="0 0 24 24"><path d="M5 20v-6l2-3V7l3-3 1 3 6 3 2 4-3 1-3-2-1 3 3 4"/></svg><i>乗る</i></button>
+    <button id="bAct"><svg viewBox="0 0 24 24"></svg><i>掘る</i></button>
+  </div>
+  <div id="bar"></div>
+  <div id="coach"></div>
+</div>
+<div id="flash"></div>
+<div id="veil"></div>
+
+<main id="title">
+  <div id="logo"><h1>つなぐ大地</h1><p>掘って、建てて、釣って、ネットワークを学ぶ。</p></div>
+  <div id="start"><button class="go" id="tGo" disabled>世界を作っています</button><button class="sub" id="tNew" hidden>新しい世界で始める</button><button class="sub" id="tHow">遊び方</button><button class="sub" id="tTest" hidden>テストモード</button></div>
+  <small>試作 第3段</small>
+</main>
+
+<section id="sheet" hidden><div id="box"><header><h2></h2><button id="xClose" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div id="body"></div></div></section>
+
+<script src="js/blocks.js?v=1798610938-3e7b"></script>
+<script src="js/lands.js?v=1798610938-3e7b"></script>
+<script src="js/dungeon-map.js?v=1798610938-3e7b"></script>
+<script src="js/world.js?v=1798610938-3e7b"></script>
+<script src="js/textures.js?v=1798610938-3e7b"></script>
+<script src="js/render.js?v=1798610938-3e7b"></script>
+<script src="js/sound.js?v=1798610938-3e7b"></script>
+<script src="js/quiz.js?v=1798610938-3e7b"></script>
+<script src="js/q1.js?v=1798610938-3e7b"></script>
+<script src="js/q2.js?v=1798610938-3e7b"></script>
+<script src="js/q3.js?v=1798610938-3e7b"></script>
+<script src="js/q4.js?v=1798610938-3e7b"></script>
+<script src="js/q5.js?v=1798610938-3e7b"></script>
+<script src="js/seiseki.js?v=1798610938-3e7b"></script>
+<script src="js/takara.js?v=1798610938-3e7b"></script>
+<script src="js/dungeon.js?v=1798610938-3e7b"></script>
+<script src="js/boss-look.js?v=1798610938-3e7b"></script>
+<script src="js/hikari.js?v=1798610938-3e7b"></script>
+<script src="js/waza.js?v=1798610938-3e7b"></script>
+<script src="js/aruki.js?v=1798610938-3e7b"></script>
+<script src="js/yumi.js?v=1798610938-3e7b"></script>
+<script src="js/pet.js?v=1798610938-3e7b"></script>
+<script src="js/yasei.js?v=1798610938-3e7b"></script>
+<script src="js/inu.js?v=1798610938-3e7b"></script>
+<script src="js/hissu.js?v=1798610938-3e7b"></script>
+<script src="js/sobi.js?v=1798610938-3e7b"></script>
+<script src="js/sugata.js?v=1798610938-3e7b"></script>
+<script src="js/drill.js?v=1798610938-3e7b"></script>
+<script src="js/mogi-q.js?v=1798610938-3e7b"></script>
+<script src="js/mogi.js?v=1798610938-3e7b"></script>
+<script src="js/zukan.js?v=1798610938-3e7b"></script>
+<script src="js/test.js?v=1798610938-3e7b"></script>
+<script src="js/game.js?v=1798610938-3e7b"></script>
+<script src="js/ui.js?v=1798610938-3e7b"></script>
+</body>
+</html>

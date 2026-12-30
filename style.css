@@ -295,3 +295,10 @@ html.turn #body { touch-action: pan-x pan-y }
 .nl + .row .go { min-height: 54px; font-size: 18px }
 .nc + .note, .np + .nerr + .note { margin-top: 10px !important }
 .nm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: #4a5f68 } .nm b { flex: 1; font-size: 20px; color: var(--ink); overflow-wrap: anywhere } .nm .sub { background: var(--soft); color: var(--ink) }
+
+
+
+.pal { position: absolute; left: 0; top: 0; pointer-events: none; text-align: center; color: #fff; background: rgba(12, 34, 44, .72); border-radius: 10px; padding: 3px 10px; font-size: 13px; line-height: 1.35; white-space: nowrap } .pal[hidden] { display: none } .pal b { display: block; font-size: 14px } .pal i { font-style: normal; font-size: 12px; display: block } .pal i:empty { display: none } .pal.lost { opacity: .65 }
+#ask { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); z-index: 3; background: var(--paper); border-radius: 16px; padding: 12px 16px; box-shadow: 0 8px 28px rgba(5, 25, 35, .4); pointer-events: auto; width: max-content; max-width: 90% } #ask[hidden] { display: none } #ask p { margin: 0; font-weight: 800 } #ask .row { margin-top: 10px } #ask .sub { background: var(--soft); color: #16323c }
+.word { font-size: 42px; font-weight: 800; letter-spacing: .18em; text-align: center; margin: 12px 0; user-select: all }
+#word { min-height: 50px; width: 220px; font: inherit; font-size: 20px; letter-spacing: .1em; padding: 0 14px; border-radius: 14px; border: 2px solid #b9c9cf; background: #fff; color: inherit; user-select: text; -webkit-user-select: text }

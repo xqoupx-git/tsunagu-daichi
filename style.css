@@ -294,3 +294,4 @@ html.turn #body { touch-action: pan-x pan-y }
 .np { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px } .np .nk { display: flex; flex-direction: column; margin-top: 0 } .np .row { margin-top: auto; padding-top: 12px } .np .go { flex: 1; min-height: 54px; font-size: 18px; padding: 0 12px }
 .nl + .row .go { min-height: 54px; font-size: 18px }
 .nc + .note, .np + .nerr + .note { margin-top: 10px !important }
+.nm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: #4a5f68 } .nm b { flex: 1; font-size: 20px; color: var(--ink); overflow-wrap: anywhere } .nm .sub { background: var(--soft); color: var(--ink) }

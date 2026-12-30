@@ -313,3 +313,8 @@ html[data-w=kids] .exp b { font-size: 22px } .kd { font-weight: 800; color: #b13
 html[data-w=kids] .h460 .fight .q, html.h460[data-w=kids] .fight .q { font-size: 18px } html.h460[data-w=kids] .slim .opts button, html.h460[data-w=kids] .fight .opts button { min-height: 48px; font-size: 16px; padding: 4px 12px }
 html[data-w=kids] #title > small { display: none }
 html[data-w=kids] body { word-break: keep-all; overflow-wrap: anywhere } 
+
+
+.otosu:not(:empty) { position: sticky; bottom: 0; z-index: 2; margin: 6px 0 0; padding: 8px 0; background: #fbfdfc }
+.otosu .note { margin: 0 }
+.pouch button { font: inherit; font-size: 14px; color: inherit; border: 0; cursor: pointer; display: flex; align-items: center; gap: 4px; background: var(--soft); border-radius: 10px; padding: 3px 12px 3px 6px }

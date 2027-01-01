@@ -339,3 +339,7 @@ html[data-w=asobi] :is(#hp, #quest, #lands, #compass, #bar, #bFoe, #bMap, #bBow,
 .as-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 } .as-pick button { flex: 1 1 90px; min-height: 48px; font-size: 17px; background: var(--soft); border: 3px solid transparent } .as-pick .on { border-color: #ff6b3d; background: var(--paper) }
 .as-kai { display: grid; gap: 8px; margin: 8px 0 } .as-kai button small { display: block; font-size: 12px } .as-lb rt { font-size: .5em }
 .as-lv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 } .as-lv button { min-height: 62px; padding: 6px; font-size: 18px; line-height: 1.25 } .as-lv .sub { background: var(--soft) } .as-lv small { display: block; font-size: 13px; font-weight: 500 }
+
+
+#nemuri { position: fixed; inset: 0; pointer-events: none; display: grid; place-items: center } #nemuri::before { content: ''; position: absolute; inset: 0; background: #0a1026; opacity: 0; transition: opacity .9s } #nemuri b { position: relative; color: #fff; font-size: 24px; font-weight: 800; text-align: center; padding: 0 20px; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); opacity: 0; transition: opacity .5s } #nemuri:not([class='']) b { opacity: 1 }
+#nemuri.lie::before { opacity: .5 } #nemuri.lie b { font-size: 18px; align-self: end; margin-bottom: 84px; max-width: 46% } #nemuri.dark, #nemuri.morn { z-index: 6 } #nemuri:is(.dark, .morn)::before { opacity: 1 }
